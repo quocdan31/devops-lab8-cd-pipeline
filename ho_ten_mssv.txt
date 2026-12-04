@@ -1,0 +1,20 @@
+===================================================================
+BÁO CÁO NỘP BÀI THỰC HÀNH LAB 8: PHÁT HÀNH LIÊN TỤC (CD) — DOCKER & JENKINS CD PIPELINE
+Môn học: Vận hành & Bảo trì Phần mềm với DevOps
+===================================================================
+
+- Họ và tên: Ma Quốc Đan
+- Mã số sinh viên (MSSV): DTC235180041
+- Lớp: Vận hành & Bảo trì Phần mềm với DevOps
+- GitHub Username: quocdan31
+- Link GitHub Repository Lab 8: https://github.com/quocdan31/devops-lab8-cd-pipeline
+
+-------------------------------------------------------------------
+TỔNG HỢP NỘI DUNG THỰC HIỆN LAB 8:
+1. Bước 1: Tạo Sample Node.js App (`app/package.json`, `app/server.js`) và viết `Dockerfile` tối ưu với Multi-stage Build + non-root user + HEALTHCHECK.
+2. Bước 2: Triển khai ứng dụng đa container với `docker-compose.yml` và `nginx.conf` (App + Redis + Nginx Reverse Proxy).
+3. Bước 3: Tag và Push Docker image lên Docker Hub registry.
+4. Bước 4: Thiết lập Jenkins CD Pipeline (`Jenkinsfile`) với 6 stages: Checkout -> Docker Build -> Docker Scan -> Push to Registry -> Deploy Container -> Verify Deploy.
+5. Bước 5: Tổng kết so sánh CI (Bài 7) vs CD (Bài 8) và kết nối CI + CD pipeline hoàn chỉnh.
+6. Bước 6: Dọn dẹp container và tài nguyên sau khi kiểm thử.
+===================================================================
