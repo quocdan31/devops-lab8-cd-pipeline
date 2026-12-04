@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_USER     = 'quocdan31'
+        DOCKER_USER     = 'qddan'
         DOCKER_IMAGE    = "${DOCKER_USER}/devops-lab8-app"
         DOCKER_TAG      = "${env.BUILD_NUMBER}"
         CONTAINER_NAME  = 'lab8-cd-production'

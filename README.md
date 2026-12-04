@@ -79,7 +79,7 @@ curl http://localhost/health
 
 ```powershell
 docker login
-$env:DOCKER_USER="quocdan31"
+$env:DOCKER_USER="qddan"
 docker tag devops-lab8-app:1.0 "$env:DOCKER_USER/devops-lab8-app:1.0"
 docker tag devops-lab8-app:1.0 "$env:DOCKER_USER/devops-lab8-app:latest"
 docker push "$env:DOCKER_USER/devops-lab8-app:1.0"
@@ -90,7 +90,7 @@ docker push "$env:DOCKER_USER/devops-lab8-app:latest"
 
 1. Đảm bảo container Jenkins (từ Lab 7 hoặc mới) có quyền truy cập `/var/run/docker.sock` và Docker CLI.
 2. Trong Jenkins → **Manage Jenkins → Credentials → Global**, tạo credential kiểu **Username with password** với ID `docker-hub-credentials_1`.
-3. Cập nhật `DOCKER_USER` trong `Jenkinsfile` nếu Docker Hub username của bạn khác `quocdan31`.
+3. Cập nhật `DOCKER_USER` trong `Jenkinsfile` nếu Docker Hub username của bạn khác `qddan`.
 4. Tạo **Pipeline** job (`DevOps-Lab8-CD-Pipeline`), chọn **Pipeline script from SCM** trỏ tới repo GitHub này (`Jenkinsfile`) và nhấn **Build Now**.
 
 ### Bước 5: So sánh CI (Bài 7) vs CD (Bài 8)
