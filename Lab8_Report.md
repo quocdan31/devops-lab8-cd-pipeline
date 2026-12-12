@@ -67,11 +67,28 @@
 
 ---
 
-## 3. Ghi chú Kiểm thử & Ảnh Minh chứng
+## 3. Kết quả Kiểm thử Thực tế & Ảnh Minh chứng
 
 - **Kiểm thử Node.js local (`node v24.13.0`, `npm 11.6.2`):**
   - Cài đặt dependencies (`npm install --omit=dev` trong `app/`): `added 68 packages, found 0 vulnerabilities`.
-  - Chạy `node server.js` trên cổng `3000` và gọi kiểm tra 2 endpoints:
+  - Chạy `node server.js` trên cổng `3000`:
     - `GET http://localhost:3000/` → `{"message":"DevOps Lab 8 — CD Pipeline","version":"2.0.0","env":"development","timestamp":"2026-12-04T00:22:44.695Z","host":"LAPTOP-KCORTBGA"}`
     - `GET http://localhost:3000/health` → `{"status":"OK","uptime":2.4122907}`
-- **Docker / Docker Hub / Jenkins:** Do Docker Desktop chưa khởi động tại thời điểm tạo repository, các bước chạy Docker container, Docker Compose, push Docker Hub và kích hoạt Jenkins CD Pipeline sẽ được thực hiện trực tiếp khi bật Docker Desktop & Jenkins, sau đó bổ sung ảnh chụp màn hình vào thư mục `screenshots/`.
+- **Bước 1 — Docker Build (Multi-stage vs Non-multi-stage):**
+  - `devops-lab8-app:1.0` (multi-stage): `132MB`
+  - `devops-lab8-app:fat` (non-multi-stage): `137MB`
+  - Chạy `lab8-app` trên cổng `3000`:
+    - `GET http://localhost:3000/` → `{"message":"DevOps Lab 8 — CD Pipeline","version":"2.0.0","env":"development","timestamp":"2026-12-04T00:27:48.438Z","host":"6fd344b839c6"}`
+    - `GET http://localhost:3000/health` → `{"status":"OK","uptime":2.721102087}`
+- **Bước 2 — Docker Compose (`lab8-app`, `lab8-nginx`, `lab8-redis`):**
+  - Khởi động thành công 3 containers trên network `lap8_app-network` (`lab8-app` đạt trạng thái `healthy`).
+  - Test qua Nginx reverse proxy (port `80`):
+    - `GET http://localhost/` → `{"message":"DevOps Lab 8 — CD Pipeline","version":"2.0.0","env":"production","timestamp":"2026-12-04T00:28:34.593Z","host":"db0a1a06f938"}`
+    - `GET http://localhost/health` → `{"status":"OK","uptime":5.030828144}`
+- **Bước 3 — Push & Pull Docker Hub (`qddan/devops-lab8-app`):**
+  - Đã push thành công tags `1.0` và `latest` lên `docker.io/qddan/devops-lab8-app` (`digest: sha256:647f128b3fa937a87070266b6a393dc215608225ee92dcf811914abb06894b50`).
+  - Test `docker pull qddan/devops-lab8-app:1.0` và chạy container `lab8-test-pull` trên cổng `3001`:
+    - `GET http://localhost:3001/` → `{"message":"DevOps Lab 8 — CD Pipeline","version":"2.0.0","env":"development","timestamp":"2026-12-04T00:29:51.361Z","host":"0adba06e84a9"}`
+- **Bước 4 — Chuẩn bị Jenkins (`lab7-jenkins`):**
+  - Đã cài đặt `docker.io` (`Docker version 26.1.5+dfsg1`) trong container `lab7-jenkins`, kiểm tra `git version 2.47.3`, `/usr/bin/curl`, `host.docker.internal` (`192.168.65.254`), và cấp quyền `/var/run/docker.sock`.
+  - Đang chờ đăng nhập Jenkins UI (`http://localhost:8080`) để tạo job `DevOps-Lab8-CD-Pipeline`, thêm credential `docker-hub-credentials_1` và chạy 6 stages CD pipeline + chụp ảnh minh chứng vào thư mục `screenshots/`.
